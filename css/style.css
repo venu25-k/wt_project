@@ -1,0 +1,91 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+}
+.sidebar {
+  height: 100vh;
+  width: 240px;
+  background: linear-gradient(180deg, #d0b200, #a58d00);
+  color: white;
+  position: fixed;
+  padding-top: 20px;
+}
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+.main-content {
+  margin-left: 260px;
+  padding: 20px;
+}
+.btn-custom {
+  background: linear-gradient(90deg, #d0b200, #a58d00);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+table, th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+form input, form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+/* Section visibility for SPA inside admin-side */
+.section{display:none;padding:10px 0}
+.section.active{display:block}
+
+/* Back button removed per user preference (no extra inserted controls) */
+
+/* Tighter dashboard grid and responsive cards */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:18px}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px}
+
+/* Improve mobile layout */
+@media (max-width:900px){
+  .main-content{margin-left:0;padding:18px}
+  .sidebar{position:relative;height:auto;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;padding:10px}
+  .sidebar a{margin:6px 8px}
+}
+
+@media (max-width:600px){
+  table{border:0}
+  thead{display:none}
+  tr{display:block;margin-bottom:12px;border:1px solid #eee;border-radius:8px;padding:10px;background:white}
+  td{display:block;text-align:left;border:0;padding:6px 0}
+  td::before{content:attr(data-label);font-weight:600;display:inline-block;width:110px}
+}
+
+/* Responsive table and layout tweaks */
+.table-responsive{overflow-x:auto}
+@media (max-width:600px){
+  table{border:0}
+  thead{display:none}
+  tr{display:block;margin-bottom:15px;border:1px solid #eee;border-radius:8px;padding:10px;background:white}
+  td{display:block;text-align:left;border:0;padding:8px 10px}
+  td::before{content:attr(data-label);font-weight:600;display:inline-block;width:110px}
+  .main-content{margin-left:0;padding:15px}
+  .sidebar{position:relative;height:auto;width:100%}
+}
